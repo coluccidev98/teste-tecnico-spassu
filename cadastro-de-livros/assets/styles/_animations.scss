@@ -1,0 +1,35 @@
+@keyframes fadeInOpacity {
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: .5;
+	}
+}
+
+@keyframes fadeOutOpacity {
+	0% {
+		opacity: .5;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+@keyframes slideInRight {
+	0% {
+		right: -100%;
+	}
+	100% {
+		right: 0;
+	}
+}
+
+@keyframes slideOutRight {
+	0% {
+		right: 0;
+	}
+	100% {
+		right: -100%;
+	}
+}

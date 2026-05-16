@@ -1,4 +1,9 @@
 @use "bootstrap/scss/bootstrap";
+@use "variables";
+@use "helpers";
+@use "animations";
+@use "header";
+@use "footer";
 
 * {
     box-sizing: border-box;
@@ -10,11 +15,8 @@ html,
 body { height: 100%; }
 
 body {
-    background-color: #191919;
+    background-color: variables.$darkGray;
+    padding-bottom: helpers.rem(120px);
+    @media screen and (min-width: variables.$bp-md) { padding-bottom: helpers.rem(152px); }
 }
 
-.component-header {
-    min-height: 100px;
-    background-color: #111111;
-    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-}

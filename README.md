@@ -38,8 +38,19 @@ Foi utilizada toda a stack do framework Symfony (https://symfony.com/) como base
 - Inicie os containêres com ddev: `ddev start`
 - Instale as dependências do Back-End: `ddev composer install`
 - Instale as dependências do Front-End e compile: `ddev npm install` e `ddev npm run dev`
+- Caso necessário, rode `ddev php bin/console doctrine:database:create` para criar um banco de dados do zero.
 - Rode as migrações necessárias: `ddev php bin/console doctrine:migrations:migrate`
 - Crie a view dos relatórios no banco: `ddev mysql < database/views/vw_report_books_by_author.sql` ou `./scripts/setup-db.sh`
+- Inicie a aplicação no seu navegador com `ddev launch` ou acesse `https://cadastro-de-livros.ddev.site/`
+
+#### Reinstalando o banco
+
+Caso tenha problemas com o banco de dados, rode esses quatro comando no ddev:
+
+- 1: `ddev php bin/console doctrine:database:drop --force --if-exists`
+- 2: `ddev php bin/console doctrine:database:create`
+- 3: `ddev php bin/console doctrine:migrations:migrate -n`
+- 4: `ddev mysql < database/views/vw_report_books_by_author.sql`
 
 ## Processo de desenvolvimento (Resumo)
 

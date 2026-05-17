@@ -1,0 +1,102 @@
+{{ form_start(form) }}
+
+  {{ form_errors(form) }}
+
+  <div class="row">
+    <div class="col-md-8 mb-3">
+      {{ form_label(form.title) }}
+
+      {{ form_widget(form.title, {
+        attr: { class: form.title.vars.errors|length ? 'form-control is-invalid' : 'form-control' }
+      }) }}
+
+      <div class="invalid-feedback d-block">
+        {{ form_errors(form.title) }}
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      {{ form_label(form.price) }}
+
+      {{ form_widget(form.price, {
+          attr: { class: form.price.vars.errors|length ? 'form-control is-invalid' : 'form-control' }
+      }) }}
+
+      <div class="invalid-feedback d-block">
+        {{ form_errors(form.price) }}
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      {{ form_label(form.publisher) }}
+
+      {{ form_widget(form.publisher, {
+          attr: { class: form.publisher.vars.errors|length ? 'form-control is-invalid' : 'form-control' }
+      }) }}
+
+      <div class="invalid-feedback d-block">
+        {{ form_errors(form.publisher) }}
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      {{ form_label(form.edition) }}
+
+      {{ form_widget(form.edition, {
+        attr: { class: form.edition.vars.errors|length ? 'form-control is-invalid' : 'form-control' }
+      }) }}
+
+      <div class="invalid-feedback d-block">
+        {{ form_errors(form.edition) }}
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      {{ form_label(form.publicationYear) }}
+
+      {{ form_widget(form.publicationYear, {
+        attr: { class: form.publicationYear.vars.errors|length ? 'form-control is-invalid' : 'form-control' }
+      }) }}
+
+      <div class="invalid-feedback d-block">
+        {{ form_errors(form.publicationYear) }}
+      </div>
+    </div>
+
+  </div>
+
+  <div class="mb-3">
+    {{ form_label(form.authors) }}
+
+    {{ form_widget(form.authors, {
+        attr: { class: form.authors.vars.errors|length ? 'form-select is-invalid' : 'form-select' }
+    }) }}
+
+    <div class="invalid-feedback d-block">
+      {{ form_errors(form.authors) }}
+    </div>
+  </div>
+
+  <div class="mb-4">
+    {{ form_label(form.subjects) }}
+
+    {{ form_widget(form.subjects, {
+        attr: { class: form.subjects.vars.errors|length ? 'form-select is-invalid' : 'form-select' }
+    }) }}
+
+    <div class="invalid-feedback d-block">
+      {{ form_errors(form.subjects) }}
+    </div>
+  </div>
+
+  <button class="btn btn-primary">
+    {{ button_label|default('Salvar') }}
+  </button>
+
+  <a href="{{ path('books_index') }}" class="btn btn-outline-secondary">
+    Voltar
+  </a>
+
+{{ form_end(form) }}

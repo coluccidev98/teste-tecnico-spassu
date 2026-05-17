@@ -1,9 +1,8 @@
-@use "variables";
-@use "helpers";
-@use "animations";
+@use "../mix/variables";
+@use "../mix/helpers";
+@use "../mix/animations";
 
 .component-footer {
-  position: absolute;
   z-index: 10;
   right: 0;
   left: 0;

@@ -1,0 +1,5 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+  {% include 'components/list/_book_list.html.twig' with { books: books } only %}
+{% endblock %}

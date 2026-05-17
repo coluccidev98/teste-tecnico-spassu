@@ -1,0 +1,52 @@
+@use "../mix/variables";
+@use "../mix/helpers";
+@use "../mix/animations";
+
+.custom-form {
+  * { color: variables.$whiteGray; }
+  .invalid-feedback *,
+  .text-danger * { color: variables.$darkRed; }
+  input,
+  select,
+  option {
+    border-radius: 0;
+    padding-left: 0;
+    color: variables.$white;
+    background: transparent;
+  }
+  input,
+  select {
+    border: none;
+    &::placeholder { color: variables.$whiteGray; }
+    &:focus,
+    &:focus-visible,
+    &:focus-within,
+    &:active {
+      color: variables.$white;
+      background-color: transparent;
+    }
+  }
+  input { border-bottom: 1px solid variables.$whiteGray; }
+  select {
+    border-left: 1px solid variables.$whiteGray;
+    padding-left: 1rem;
+  }
+  button,
+  a {
+    border-radius: 0;
+    color: variables.$white;
+    margin: {
+      top: 1rem;
+      right: 1rem;
+    }
+  }
+  & > div { border: helpers.rem(6px) solid variables.$whiteGray; }
+  &__delete {
+    position: relative;
+    @media screen and (min-width: variables.$bp-sm-md) {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+    }
+  }
+}

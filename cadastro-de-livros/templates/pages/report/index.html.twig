@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+<div class="container py-4 report">
+
+  <h2 class="mb-4 report__title">Relatório de livros por autor</h2>
+
+  <div class="table-responsive">
+
+    <table class="table table-striped table-bordered">
+
+      <thead class="table-dark">
+
+        <tr>
+          <th>Autor(es)</th>
+          <th>Livro</th>
+          <th>Editora</th>
+          <th>Edição</th>
+          <th>Ano</th>
+          <th>Preço</th>
+          <th>Assuntos</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        {% for row in report %}
+
+          <tr>
+            <td>{{ row.authors }}</td>
+            <td>{{ row.bookTitle }}</td>
+            <td>{{ row.bookPublisher ?: '-' }}</td>
+            <td>{{ row.bookEdition ?: '-' }}</td>
+            <td>{{ row.bookPublicationYear ?: '-' }}</td>
+            <td>{{ row.bookPrice ? ('R$ ' ~ row.bookPrice|number_format(2, ',', '.')) : '-' }}</td>
+            <td>{{ row.subjects ?: '-' }}</td>
+          </tr>
+
+        {% else %}
+
+          <tr>
+            <td colspan="7" class="text-center">Nenhum livro encontrado</td>
+          </tr>
+
+        {% endfor %}
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+{% endblock %}

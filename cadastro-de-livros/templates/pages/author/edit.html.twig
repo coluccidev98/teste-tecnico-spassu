@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+<div class="container py-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-lg-4">
+      <div class="card-list__card card-list__card--form">
+        <div class="card-list__card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+            <!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+            <path d="M320 312C386.3 312 440 258.3 440 192C440 125.7 386.3 72 320 72C253.7 72 200
+                    125.7 200 192C200 258.3 253.7 312 320 312zM290.3 368C191.8 368 112 447.8 112
+                    546.3C112 562.7 125.3 576 141.7 576L498.3 576C514.7 576 528 562.7 528 546.3C528
+                    447.8 448.2 368 349.7 368L290.3 368z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8 custom-form">
+
+      <div>
+
+        <div class="p-4">
+
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">Editar Autor</h1>  
+          </div>
+
+          <div class="d-flex gap-2 align-items-start">
+
+            <div class="flex-grow-1 position-relative">
+              {% include 'components/form/_author_form.html.twig' with {
+                form: form,
+                button_label: 'Atualizar'
+              } only %}
+
+              <form class="custom-form__delete" method="post" action="{{ path('authors_delete', { id: author.id }) }}"
+                  onsubmit="return confirm('Deseja realmente excluir este autor?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ author.id) }}"/>
+                <button class="btn btn-danger">Excluir</button>
+              </form>
+            </div>
+
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

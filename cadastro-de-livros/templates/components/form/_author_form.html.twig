@@ -1,0 +1,21 @@
+{{ form_start(form) }}
+
+  {{ form_errors(form) }}
+
+  <div class="mb-3">
+    {{ form_label(form.name) }}
+
+    {{ form_widget(form.name, {
+        attr: { class: form.name.vars.errors|length ? 'form-control is-invalid' : 'form-control' }
+    }) }}
+
+    <div class="invalid-feedback d-block">{{ form_errors(form.name) }}</div>
+  </div>
+
+  <button class="btn btn-primary">
+    {{ button_label|default('Salvar') }}
+  </button>
+
+  <a href="{{ path('authors_index') }}" class="btn btn-outline-secondary">Voltar</a>
+
+{{ form_end(form) }}

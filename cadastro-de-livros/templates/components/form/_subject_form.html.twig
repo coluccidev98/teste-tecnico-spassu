@@ -1,0 +1,21 @@
+{{ form_start(form) }}
+
+  <div class="mb-3">
+
+    {{ form_label(form.description) }}
+
+    {{ form_widget(form.description) }}
+
+    <div class="text-danger small mt-1">
+      {{ form_errors(form.description) }}
+    </div>
+
+  </div>
+
+  <button class="btn btn-primary">
+    {{ button_label|default('Salvar') }}
+  </button>
+
+  <a href="{{ path('subjects_index') }}" class="btn btn-outline-secondary">Voltar</a>
+
+{{ form_end(form) }}

@@ -1,6 +1,6 @@
-@use "variables";
-@use "helpers";
-@use "animations";
+@use "../mix/variables";
+@use "../mix/helpers";
+@use "../mix/animations";
 
 .component-header {
     display: flex;

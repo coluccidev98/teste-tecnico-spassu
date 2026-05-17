@@ -1,0 +1,16 @@
+@use "../mix/variables";
+@use "../mix/helpers";
+@use "../mix/animations";
+
+.report {
+  position: relative;
+  &__title, 
+  td { color: variables.$white; }
+  th,
+  td { border: 1px solid variables.$softGray; }
+  td { background-color: transparent; }
+  th {
+    color: variables.$black;
+    background-color: variables.$white;
+  }
+}

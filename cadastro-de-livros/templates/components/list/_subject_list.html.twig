@@ -1,0 +1,48 @@
+<div class="card-list">
+
+  <div class="card-list__card">
+
+    <div class="card-list__card-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+        <!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+        <path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128
+                 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288
+                 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544
+                 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z"/>
+      </svg>
+    </div>
+
+    <p class="card-list__card-text">Adicionar assunto</p>
+
+    <a class="card-list__card-link" href="{{ path('subjects_new') }}" title="Adicionar assunto"></a>
+
+  </div>
+
+  {% for subject in subjects %}
+
+    <div class="card-list__card">
+
+      <div class="card-list__card-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+          <path d="M416.9 85.2L372 130.1L509.9 268L554.8 223.1C568.4 209.6 576 191.2 576
+                  172C576 152.8 568.4 134.4 554.8 120.9L519.1 85.2C505.6 71.6 487.2 64 468
+                  64C448.8 64 430.4 71.6 416.9 85.2zM338.1 164L122.9 379.1C112.2 389.8 104.4
+                  403.2 100.3 417.8L64.9 545.6C62.6 553.9 64.9 562.9 71.1 569C77.3 575.1 86.2 577.5
+                  94.5 575.2L222.3 539.7C236.9 535.6 250.2 527.9 261 517.1L476 301.9L338.1 164z"/>
+        </svg>
+      </div>
+
+      <p class="card-list__card-text">
+        {{ subject.description }}
+      </p>
+
+      <a
+        class="card-list__card-link"
+        href="{{ path('subjects_edit', { id: subject.id }) }}"
+        title="{{ subject.description }}"
+      ></a>
+
+    </div>
+
+  {% endfor %}
+</div>
